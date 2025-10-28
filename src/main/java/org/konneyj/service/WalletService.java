@@ -1,9 +1,12 @@
 package org.konneyj.service;
 
+import org.konneyj.model.OperationType;
+import org.konneyj.model.WalletDto;
+
 import java.util.UUID;
 
 public interface WalletService {
-    void makeDepositOrWithdraw();
+    WalletDto makeDepositOrWithdraw(UUID walletId, OperationType type, int amount);
 
-    void getWallet(UUID id);
+    WalletDto getWallet(UUID id);
 }
