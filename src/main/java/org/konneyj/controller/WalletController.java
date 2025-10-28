@@ -1,8 +1,10 @@
 package org.konneyj.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.konneyj.model.OperationType;
 import org.konneyj.model.WalletDto;
+import org.konneyj.model.WalletRequest;
 import org.konneyj.service.WalletService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +18,9 @@ public class WalletController {
     private final WalletService service;
 
     @PostMapping("/wallet")
-    public WalletDto makeDepositOrWithdraw(UUID walletId, OperationType type, int amount) {
-        service.makeDepositOrWithdraw(walletId, type, amount);
+    @ResponseStatus(HttpStatus.CREATED)
+    public WalletDto makeDepositOrWithdraw(@Valid @RequestBody WalletRequest walletRequest) {
+        return service.makeDepositOrWithdraw(walletRequest);
     }
 
     @GetMapping("/wallets/{WALLET_UUID}")
