@@ -1,8 +1,7 @@
 package org.konneyj.service;
 
-import org.konneyj.model.OperationType;
-import org.konneyj.model.WalletDto;
-import org.konneyj.model.WalletRequest;
+import org.konneyj.dto.WalletDto;
+import org.konneyj.dto.WalletRequest;
 
 import java.util.UUID;
 

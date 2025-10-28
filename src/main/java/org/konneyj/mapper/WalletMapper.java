@@ -1,7 +1,7 @@
 package org.konneyj.mapper;
 
 import org.konneyj.model.Wallet;
-import org.konneyj.model.WalletDto;
+import org.konneyj.dto.WalletDto;
 import org.springframework.stereotype.Component;
 
 @Component("walletMapper")

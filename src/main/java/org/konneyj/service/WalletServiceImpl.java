@@ -6,10 +6,9 @@ import org.konneyj.exception.IncorrectParamException;
 import org.konneyj.exception.InsufficientFundsException;
 import org.konneyj.exception.WalletNotFoundException;
 import org.konneyj.mapper.WalletMapper;
-import org.konneyj.model.OperationType;
 import org.konneyj.model.Wallet;
-import org.konneyj.model.WalletDto;
-import org.konneyj.model.WalletRequest;
+import org.konneyj.dto.WalletDto;
+import org.konneyj.dto.WalletRequest;
 import org.konneyj.repository.WalletRepository;
 import org.springframework.stereotype.Service;
 
