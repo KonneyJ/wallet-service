@@ -1,4 +1,4 @@
-package org.konneyj;
+package org.konneyj.model;
 
 import jakarta.persistence.*;
 import lombok.*;
