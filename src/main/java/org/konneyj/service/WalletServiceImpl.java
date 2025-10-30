@@ -26,9 +26,11 @@ public class WalletServiceImpl implements WalletService {
         log.info("Выполнение операции по зачислению/снятию денежных средств {}", walletRequest);
         UUID id = walletRequest.getWalletId();
         log.info("Получение кошелька с id {}", id);
-        Wallet wallet = repository.findById(id).orElseThrow(
+        /*Wallet wallet = repository.findById(id).orElseThrow(
                 () -> new WalletNotFoundException("Кошелек с id = " + id + " не найден"));
-        log.info("Кошелек с id {} успешно найден", id);
+        log.info("Кошелек с id {} успешно найден", id);*/
+        Wallet wallet = new Wallet();
+        wallet.setId(walletRequest.getWalletId());
 
         switch(walletRequest.getType()) {
             case DEPOSIT :

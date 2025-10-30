@@ -1,4 +1,4 @@
-package servicetest;
+package org.konneyj.servicetest;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
@@ -47,7 +47,7 @@ public class WalletServiceImplTest {
     void makeDepositOrWithdrawTest() {
         walletService.makeDepositOrWithdraw(walletRequest);
 
-        TypedQuery<Wallet> query = em.createQuery("Select w from Wallet w where w.id = :walletId", Wallet.class);
+        TypedQuery<Wallet> query = em.createQuery("Select w from Wallet w where w.id = :id", Wallet.class);
         Wallet wallet = query.setParameter("id", walletRequest.getWalletId())
                 .getSingleResult();
 

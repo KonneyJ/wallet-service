@@ -15,7 +15,7 @@ import java.util.UUID;
 public class Wallet {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "comment_id")
+    @Column(name = "id")
     private UUID id;
 
     @Column(name = "amount")

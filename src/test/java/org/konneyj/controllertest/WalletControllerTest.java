@@ -1,4 +1,4 @@
-package controllertest;
+package org.konneyj.controllertest;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.SneakyThrows;
@@ -63,10 +63,9 @@ class WalletControllerTest {
                         .characterEncoding(StandardCharsets.UTF_8)
                         .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.walletId", is(walletRequest.getWalletId()), UUID.class))
-                .andExpect(jsonPath("$.type", is(walletRequest.getType())))
-                .andExpect(jsonPath("$.amount", is(walletRequest.getAmount()), Integer.class));
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id", is(walletDto.getId().toString())))
+                .andExpect(jsonPath("$.amount", is(walletDto.getAmount()), Integer.class));
 
         verify(walletService, times(1)).makeDepositOrWithdraw(any(WalletRequest.class));
     }
@@ -79,12 +78,10 @@ class WalletControllerTest {
         when(walletService.getWallet(walletId)).thenReturn(walletDto);
 
         mvc.perform(get("/api/v1/wallets/{WALLET_UUID}", walletId)
-                        .content(mapper.writeValueAsString(walletDto))
                         .characterEncoding(StandardCharsets.UTF_8)
-                        .contentType(MediaType.APPLICATION_JSON)
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id", is(walletDto.getId()), UUID.class))
+                .andExpect(jsonPath("$.id", is(walletDto.getId().toString())))
                 .andExpect(jsonPath("$.amount", is(walletDto.getAmount())));
 
         verify(walletService, times(1)).getWallet(walletId);

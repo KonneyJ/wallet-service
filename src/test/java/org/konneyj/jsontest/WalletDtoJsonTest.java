@@ -1,4 +1,4 @@
-package jsontest;
+package org.konneyj.jsontest;
 
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Test;
@@ -22,11 +22,11 @@ public class WalletDtoJsonTest {
         WalletDto walletDto = new WalletDto(
                 UUID.randomUUID(),
                 1000);
-        UUID id = walletDto.getId();
+        String id = walletDto.getId().toString();
 
         JsonContent<WalletDto> result = json.write(walletDto);
 
-        assertThat(result).extractingJsonPathNumberValue("$.id").isEqualTo(id);
+        assertThat(result).extractingJsonPathStringValue("$.id").isEqualTo(id);
         assertThat(result).extractingJsonPathNumberValue("$.amount").isEqualTo(1000);
     }
 }
